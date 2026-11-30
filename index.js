@@ -112,24 +112,33 @@ function parseInput(text) {
 				const out = arr
 					.filter(function (e) { return e && typeof e.uri === 'string' && /^https?:\/\//i.test(e.uri); })
 					.map(function (e) {
-						return { service: e.service || 'webradio', name: String(e.name || e.uri), uri: e.uri };
+						return { service: e.service || 'webradio', name: String(e.name || e.uri), title: String(e.name || e.uri), uri: e.uri };
 					});
 				return out.length ? out : null;
 			}
 		} catch (e) { return null; }
 	}
 
+	const stations = [];
+
+	const m3uRe = /#EXTINF[^,]*,\s*([^#]*?)\s*(https?:\/\/[^\s#]+)/g;
+	let m;
+	while ((m = m3uRe.exec(text)) !== null) {
+		const name = m[1].replace(/[\r\n]+/g, ' ').trim().replace(/,\s*$/, '');
+		stations.push({ service: 'webradio', name: name || m[2], title: name || m[2], uri: m[2] });
+	}
+	if (stations.length) return stations;
+
 	if (/^https?:\/\//i.test(text) && !/\s/.test(text)) {
-		return [{ service: 'webradio', name: text, uri: text }];
+		return [{ service: 'webradio', name: text, title: text, uri: text }];
 	}
 
 	const chunks = text.split(/(?=https?:\/\/)/i);
-	const stations = [];
 	for (const chunk of chunks) {
-		const m = chunk.match(/https?:\/\/\S+/i);
-		if (!m) continue;
-		const uri = m[0];
-		const pre = chunk.slice(0, m.index).trim();
+		const mu = chunk.match(/https?:\/\/\S+/i);
+		if (!mu) continue;
+		const uri = mu[0];
+		const pre = chunk.slice(0, mu.index).trim();
 		let name = '';
 		const extinf = pre.match(/#EXTINF[^,]*,(.*)$/);
 		if (extinf) {
@@ -137,7 +146,7 @@ function parseInput(text) {
 		} else if (pre) {
 			name = pre.replace(/,\s*$/, '').trim();
 		}
-		stations.push({ service: 'webradio', name: name || uri, uri: uri });
+		stations.push({ service: 'webradio', name: name || uri, title: name || uri, uri: uri });
 	}
 	return stations.length ? stations : null;
 }
