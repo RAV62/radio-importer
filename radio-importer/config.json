@@ -1,0 +1,4 @@
+{
+  "playlist_content": "#EXTM3U  #EXTINF:-1,SECTOR | Progressive Flac http://89.223.45.5:8000/progressive-flac  #EXTINF:-1,SECTOR | Space FLAC http://89.223.45.5:8000/space-flac  #EXTINF:-1,SECTOR | Nota FLAC http://89.223.45.5:8000/nota-flac  #EXTINF:-1,SECTOR | Jazz FLAC http://89.223.45.5:8000/jazz-flac  #EXTINF:-1,SECTOR | Geny FLAC http://89.223.45.5:8000/geny-flac  #EXTINF:-1,SECTOR | Next FLAC http://89.223.45.5:8000/next-flac  #EXTINF:-1,SECTOR | Indigo flac  http://89.223.45.5:8000/indigo-flac  #EXTINF:-1,SECTOR | Zed flac  http://89.223.45.5:8000/zed-flac  #EXTINF:-1,SECTOR | Terra FLAC http://89.223.45.5:8000/terra-flac",
+  "merge_mode": false
+}

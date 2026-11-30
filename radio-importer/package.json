@@ -1,0 +1,30 @@
+{
+  "name": "radio-importer",
+  "version": "1.0.0",
+  "description": "Импорт радиостанций из m3u/JSON в МОИ РАДИО",
+  "main": "index.js",
+  "author": "user",
+  "license": "GPL-3.0",
+  "volumio_info": {
+    "prettyName": "Импорт радио",
+    "plugin_type": "miscelllameous",
+    "icon": "fa-file-import",
+    "architectures": [
+      "armhf",
+      "amd64",
+      "i386",
+      "aarch64"
+    ],
+    "os": [
+      "bookworm"
+    ],
+    "details": "Добавляет станции из m3u или JSON в МОИ РАДИО без командной строки",
+    "changelog": "1.0.0 — первый релиз",
+    "manually_installed": true
+  },
+  "engines": {
+    "node": ">=20",
+    "volumio": ">=4"
+  },
+  "dependencies": {}
+}

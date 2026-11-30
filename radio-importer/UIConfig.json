@@ -1,0 +1,42 @@
+{
+  "page": {
+    "label": "Импорт радио"
+  },
+  "sections": [
+    {
+      "id": "section_import",
+      "element": "section",
+      "label": "Импорт плейлиста",
+      "icon": "fa-file-import",
+      "onSave": {
+        "type": "controller",
+        "endpoint": "miscelllameous/radio-importer",
+        "method": "savePlaylist"
+      },
+      "saveButton": {
+        "label": "Сохранить и импортировать",
+        "data": [
+          "playlist_content",
+          "merge_mode"
+        ]
+      },
+      "content": [
+        {
+          "id": "playlist_content",
+          "type": "text",
+          "element": "input",
+          "label": "Список станций",
+          "description": "Вставьте JSON-массив одной строкой или содержимое m3u",
+          "value": ""
+        },
+        {
+          "id": "merge_mode",
+          "element": "switch",
+          "label": "Добавить к существующему списку",
+          "description": "Выключено — список будет полностью заменён",
+          "value": false
+        }
+      ]
+    }
+  ]
+}
