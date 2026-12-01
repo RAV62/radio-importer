@@ -37,6 +37,24 @@
           "value": false
         }
       ]
+    },
+    {
+      "id": "section_check",
+      "element": "section",
+      "label": "Обслуживание списка",
+      "icon": "fa-refresh",
+      "content": [
+        {
+          "id": "check_button",
+          "element": "button",
+          "label": "Проверить загруженные станции",
+          "onClick": {
+            "type": "plugin",
+            "endpoint": "miscelllameous/radio-importer",
+            "method": "checkExisting"
+          }
+        }
+      ]
     }
   ]
 }
