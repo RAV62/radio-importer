@@ -26,7 +26,7 @@
           "type": "text",
           "element": "input",
           "label": "Список станций",
-          "description": "Вставьте JSON-массив одной строкой или содержимое m3u",
+          "description": "Вставьте список станций (JSON или содержимое m3u-файла). Для восстановления годится и содержимое сохранённого ранее export-my-radio.json",
           "value": ""
         },
         {
@@ -52,6 +52,68 @@
             "type": "plugin",
             "endpoint": "miscelllameous/radio-importer",
             "method": "checkExisting"
+          }
+        },
+        {
+          "id": "dedup_button",
+          "element": "button",
+          "label": "Удалить дубликаты",
+          "onClick": {
+            "type": "plugin",
+            "endpoint": "miscelllameous/radio-importer",
+            "method": "removeDuplicates"
+          }
+        }
+      ]
+    },
+    {
+      "id": "section_export",
+      "element": "section",
+      "label": "Экспорт",
+      "icon": "fa-download",
+      "content": [
+        {
+          "id": "export_url",
+          "type": "text",
+          "element": "input",
+          "label": "Ссылка на список станций",
+          "description": "Скопируйте ссылку в браузер и сохраните файл (Ctrl+S). Удобно записать её в закладки один раз",
+          "value": ""
+        },
+        {
+          "id": "archive_url",
+          "type": "text",
+          "element": "input",
+          "label": "Ссылка на архив логотипов",
+          "description": "Скопируйте ссылку в браузер и сохраните ZIP-файл. Он обновляется при каждом экспорте",
+          "value": ""
+        },
+        {
+          "id": "export_button",
+          "element": "button",
+          "label": "Экспортировать список",
+          "onClick": {
+            "type": "plugin",
+            "endpoint": "miscelllameous/radio-importer",
+            "method": "exportList"
+          }
+        }
+      ]
+    },
+    {
+      "id": "section_restore",
+      "element": "section",
+      "label": "Восстановление",
+      "icon": "fa-upload",
+      "content": [
+        {
+          "id": "restore_button",
+          "element": "button",
+          "label": "Восстановить логотипы из архива на флешке",
+          "onClick": {
+            "type": "plugin",
+            "endpoint": "miscelllameous/radio-importer",
+            "method": "restoreLabor"
           }
         }
       ]
